@@ -1,0 +1,74 @@
+.folder-fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.folder-firefly {
+  position: absolute;
+  left: var(--fly-left, 50%);
+  top: var(--fly-top, 30%);
+  width: var(--fly-size, 3px);
+  height: var(--fly-size, 3px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 245, 200, 0.95) 0%, rgba(255, 197, 100, 0.75) 50%, rgba(255, 197, 100, 0) 100%);
+  box-shadow: 0 0 10px 3px rgba(255, 220, 135, 0.55);
+  filter: drop-shadow(0 0 12px rgba(255, 225, 140, 0.45));
+  opacity: 0.95;
+  will-change: transform, opacity;
+  animation:
+    folder-firefly-float var(--fly-duration, 7s) ease-in-out infinite alternate,
+    folder-firefly-pulse calc(var(--fly-duration, 7s) / 2) ease-in-out infinite;
+  animation-delay: var(--fly-delay, 0s), calc(var(--fly-delay, 0s) * 0.5);
+}
+
+@keyframes folder-firefly-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate3d(var(--fly-amp-x, 20px), calc(var(--fly-amp-y, 16px) * 0.2), 0) rotate(10deg);
+  }
+  25% {
+    transform: translate3d(calc(var(--fly-amp-x, 20px) * -0.35), calc(var(--fly-amp-y, 16px) * 0.45), 0) rotate(-12deg);
+  }
+  40% {
+    transform: translate3d(calc(var(--fly-amp-x, 20px) * 0.6), calc(var(--fly-amp-y, 16px) * -0.25), 0) rotate(8deg);
+  }
+  55% {
+    transform: translate3d(calc(var(--fly-amp-x, 20px) * -0.15), calc(var(--fly-amp-y, 16px) * -0.55), 0) rotate(-10deg);
+  }
+  70% {
+    transform: translate3d(calc(var(--fly-amp-x, 20px) * 0.35), calc(var(--fly-amp-y, 16px) * 0.75), 0) rotate(6deg);
+  }
+  85% {
+    transform: translate3d(calc(var(--fly-amp-x, 20px) * -0.45), calc(var(--fly-amp-y, 16px) * 0.1), 0) rotate(-5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes folder-firefly-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.folder-firefly::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 140, 0.45), transparent 60%);
+  filter: blur(1px);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-firefly {
+    animation: none !important;
+    opacity: 0.9;
+  }
+}

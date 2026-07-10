@@ -1,0 +1,166 @@
+.crt-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background: #020202;
+  /* Added subtle lens curvature effect */
+  perspective: 2000px;
+}
+
+.crt-bg {
+  position: absolute;
+  inset: -5%; /* Increased size for movement */
+  background: 
+    linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)),
+    url('/bg.jpg') center/cover no-repeat;
+  filter: saturate(0.8) brightness(0.6) contrast(1.3) blur(0.5px);
+  will-change: transform;
+}
+
+/* Added Light Shafts for cinematic depth */
+.crt-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255, 230, 150, 0.08), transparent);
+  transform: rotate(20deg);
+  box-shadow: 0 0 100px 50px rgba(255, 230, 150, 0.05);
+}
+
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 15%,
+    rgba(255, 200, 100, 0.1) 0%,
+    rgba(10, 8, 6, 0.5) 40%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+}
+
+.crt-grain {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation: grain-shift 0.8s steps(4) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 2%); }
+  50% { transform: translate(2%, -2%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+.bulb-rig {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 220px;
+  animation: bulb-sway 8s ease-in-out infinite;
+  transform-origin: top center;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.2));
+}
+
+@keyframes bulb-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.bulb-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 160px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bulb-cap {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 10px;
+  background: #222;
+  border-radius: 2px;
+}
+
+.bulb {
+  position: absolute;
+  top: 156px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 20px;
+  border-radius: 50% 50% 40% 40%;
+  background: #fffdf5;
+  box-shadow: 0 0 20px 8px rgba(255, 200, 100, 0.8), 0 0 40px 15px rgba(255, 150, 0, 0.3);
+  animation: bulb-flicker 6s infinite steps(1);
+}
+
+.bulb-glow {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 100, 0.15) 0%, transparent 60%);
+  animation: bulb-flicker 6s infinite steps(1);
+}
+
+@keyframes bulb-flicker {
+  0%, 92%, 100% { opacity: 1; }
+  93%, 97% { opacity: 0.3; }
+  94%, 96% { opacity: 0.8; }
+  95% { opacity: 0.1; }
+}
+
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.15) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crt-flicker {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.03);
+  animation: crt-glitch 8s infinite;
+  pointer-events: none;
+}
+
+@keyframes crt-glitch {
+  0%, 95%, 100% { opacity: 0; }
+  96% { opacity: 0.1; transform: translateY(-5px); }
+  97% { opacity: 0.3; transform: translateY(0); }
+  98% { opacity: 0.1; }
+}
+
+.crt-boot {
+  position: absolute;
+  inset: 0;
+  background: #111;
+  animation: crt-boot-in 1s ease-out forwards;
+}
+
+@keyframes crt-boot-in {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}

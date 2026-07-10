@@ -1,0 +1,40 @@
+.fly-swarm {
+  position: absolute;
+  top: 168px;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.fly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fly-size, 3px);
+  height: var(--fly-size, 3px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff2c8 0%, #d9a94a 60%, rgba(217, 169, 74, 0) 100%);
+  box-shadow: 0 0 4px 1px rgba(245, 207, 126, 0.55);
+  animation:
+    fly-orbit var(--fly-duration) ease-in-out infinite,
+    fly-pulse var(--fly-pulse) ease-in-out infinite;
+  animation-delay: var(--fly-delay), 0s;
+}
+
+@keyframes fly-orbit {
+  0%   { transform: translate(calc(var(--fly-radius) * 1), 0); }
+  20%  { transform: translate(calc(var(--fly-radius) * 0.3), calc(var(--fly-radius) * 0.6 + var(--fly-drift))); }
+  40%  { transform: translate(calc(var(--fly-radius) * -0.6), calc(var(--fly-radius) * 0.9)); }
+  60%  { transform: translate(calc(var(--fly-radius) * -1), calc(var(--fly-drift) * -1)); }
+  80%  { transform: translate(calc(var(--fly-radius) * -0.2), calc(var(--fly-radius) * -0.9)); }
+  100% { transform: translate(calc(var(--fly-radius) * 1), 0); }
+}
+
+@keyframes fly-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly { animation: none !important; opacity: 0.8; }
+}
